@@ -1,0 +1,13 @@
+% Method name redacted. Correct call (A) visible alongside one wrong answer (D).
+% Two others are redacted — student must reason about call syntax.
+\question[1] How do you call this method on object \texttt{d}?
+\begin{lstlisting}
+class Dog { void (*\redact{bark}*)() { ... } }
+Dog d = new Dog();
+\end{lstlisting}
+\begin{choices}
+  \CorrectChoice \lstinline|d.bark();|
+  \choice \redact{\lstinline|bark(d);|}
+  \choice \redact{\lstinline|Dog.bark();|}
+  \choice \lstinline|d.bark|
+\end{choices}

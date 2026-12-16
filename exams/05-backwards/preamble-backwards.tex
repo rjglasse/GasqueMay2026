@@ -1,0 +1,25 @@
+% preamble-backwards.tex — variant 05: text-reversed Java exam.
+% Shared style lives in ../../kthexam.sty.
+
+\input{../../kthexam.sty}
+
+\usepackage[english]{babel}
+
+% Java listings — compact: left-rule frame, small font
+\lstdefinestyle{java}{
+  language=Java,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{gray},
+  stringstyle=\color{teal},
+  showstringspaces=false,
+  breaklines=true,
+  frame=leftline,
+  framerule=0.6pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=0.8em,
+  xrightmargin=0em,
+  aboveskip=3pt,
+  belowskip=2pt,
+}
+\lstset{style=java}

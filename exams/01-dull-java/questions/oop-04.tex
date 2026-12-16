@@ -1,0 +1,15 @@
+\question[1] What is printed?
+\begin{lstlisting}
+class Box { int v = 10; void dbl() { v *= 2; } }
+// In main:
+Box b1 = new Box();
+Box b2 = b1;
+b2.dbl();
+System.out.println(b1.v);
+\end{lstlisting}
+\begin{choices}
+  \choice 10
+  \CorrectChoice 20
+  \choice 0
+  \choice Compilation error
+\end{choices}

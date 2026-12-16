@@ -1,0 +1,11 @@
+\question[1] After executing these two Rust statements, what is true about \texttt{s1}?
+\begin{lstlisting}[language=Rust]
+let s1 = String::from("hello");
+let s2 = s1;
+\end{lstlisting}
+\begin{choices}
+  \choice \texttt{s1} still owns \texttt{"hello"}
+  \CorrectChoice \texttt{s1} has been moved; using it would be a compile error
+  \choice \texttt{s1} and \texttt{s2} are aliases to the same string
+  \choice \texttt{s1} is cloned automatically
+\end{choices}

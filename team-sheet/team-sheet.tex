@@ -1,0 +1,66 @@
+% team-sheet.tex — standalone team answer sheet for a single exam.
+% Same KTH look and feel as the per-variant exam cover page, but designed for
+% a team to record their final answers without the question booklet attached.
+%
+% Build:
+%   pdflatex team-sheet.tex     (or: make)
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\graphicspath{{../}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% 10-question answer grid matching the per-exam cover page style.
+\newcommand{\answerblock}[1]{%
+  \vspace{6pt}
+  \noindent\textbf{#1}\\[4pt]
+  \noindent\begin{tabular}{|l|*{10}{>{\centering\arraybackslash}p{1.6em}|}}
+    \hline
+    \rule{0pt}{2.2ex}\textbf{Question} &
+      \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} &
+      \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\
+    \hline
+    \rule{0pt}{2.8ex}\textbf{Answer} & & & & & & & & & & \\[6pt]
+    \hline
+  \end{tabular}%
+}
+
+\begin{document}
+
+\begin{center}
+  \includegraphics[width=3.5cm]{KTH_logo_RGB_svart.png}\\[12pt]
+  {\LARGE\bfseries DD1339\enspace\textbar\enspace Introduktion till Datalogi}\\[4pt]
+  {\large Team Answer Sheet}
+\end{center}
+
+\vspace{16pt}
+
+\noindent\begin{tabular}{@{}l l@{}}
+  \textbf{Team name:} & \underline{\hspace{15cm}} \\[10pt]
+  \textbf{Date:}      & \underline{\hspace{15cm}} \\
+\end{tabular}
+
+\vspace{20pt}
+
+\answerblock{Answers}
+
+\vspace{22pt}
+
+\noindent\textbf{Instructions}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=4pt, parsep=0pt]
+  \item Agree on \textbf{one} answer per question as a team before recording it.
+  \item Write the answer letter (A--D) in the matching cell --- one letter only.
+  \item Cross out and rewrite to change an answer; do not erase.
+  \item Hand in this sheet together with the question booklet.
+\end{itemize}
+
+\end{document}

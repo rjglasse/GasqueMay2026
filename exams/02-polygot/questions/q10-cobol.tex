@@ -1,0 +1,13 @@
+\question[1] What does this COBOL program display?
+\begin{lstlisting}[language=COBOL]
+IDENTIFICATION DIVISION.
+PROGRAM-ID. EXAM.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+  01 NUM PIC 9 VALUE 3.
+PROCEDURE DIVISION.
+  ADD 4 TO NUM.
+  DISPLAY NUM.
+  STOP RUN.
+\end{lstlisting}
+\choicegrid{\texttt{3}}{\texttt{4}}{\texttt{7}}{\texttt{COBOL error}}{C}

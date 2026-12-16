@@ -1,0 +1,16 @@
+\question[1] What is printed?
+\begin{lstlisting}
+class Counter {
+    static int count = 0;
+    Counter() { count++; }
+}
+// In main:
+new Counter(); new Counter(); new Counter();
+System.out.println(Counter.count);
+\end{lstlisting}
+\begin{choices}
+  \choice 0
+  \choice 1
+  \choice 2
+  \CorrectChoice 3
+\end{choices}

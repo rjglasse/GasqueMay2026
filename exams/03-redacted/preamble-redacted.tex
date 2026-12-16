@@ -1,0 +1,36 @@
+% preamble-redacted.tex — variant 03: redacted exam.
+% Shared style lives in ../../kthexam.sty.
+
+\input{../../kthexam.sty}
+
+\usepackage[english]{babel}
+
+% \redact{text} — black box in blank mode, yellow highlight in key mode.
+% Works in normal text and inside lstlisting via escapeinside={(*}{*)}.
+\newcommand{\redact}[1]{%
+  \ifkthkey
+    \colorbox{yellow!50}{\texttt{#1}}%
+  \else
+    \leavevmode\hbox{\colorbox{black}{\phantom{\texttt{#1}}}}%
+  \fi
+}
+
+% Java listings style with escapeinside enabled for \redact inside code blocks
+\lstdefinestyle{java}{
+  language=Java,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{gray},
+  stringstyle=\color{teal},
+  showstringspaces=false,
+  breaklines=true,
+  frame=leftline,
+  framerule=0.6pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=0.8em,
+  xrightmargin=0em,
+  aboveskip=7pt,
+  belowskip=6pt,
+  escapeinside={(*}{*)},
+}
+\lstset{style=java}

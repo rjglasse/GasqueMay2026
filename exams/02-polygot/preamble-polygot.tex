@@ -1,0 +1,62 @@
+% preamble-polyglot.tex — variant 02: polyglot exam (multiple languages per Q).
+% Shared style lives in ../../kthexam.sty.
+
+\input{../../kthexam.sty}
+
+\usepackage[english]{babel}
+
+% Generic code style — no default language; each lstlisting sets language= explicitly
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{gray},
+  stringstyle=\color{teal},
+  showstringspaces=false,
+  breaklines=true,
+  frame=leftline,
+  framerule=0.6pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=0.8em,
+  xrightmargin=0em,
+  aboveskip=7pt,
+  belowskip=6pt,
+}
+\lstset{style=code}
+
+% JavaScript — not in the standard listings bundle
+\lstdefinelanguage{JavaScript}{
+  keywords={function,var,let,const,return,if,else,for,while,do,new,this,
+            typeof,null,undefined,true,false,class,extends,import,export,
+            switch,case,break,continue,try,catch,finally,throw,delete,in,of},
+  keywordstyle=\bfseries,
+  morestring=[b]",
+  morestring=[b]',
+  morestring=[b]`,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  sensitive=true,
+}
+
+% Rust — not in the standard listings bundle
+\lstdefinelanguage{Rust}{
+  keywords={fn,let,mut,struct,impl,pub,use,mod,match,if,else,return,for,
+            while,loop,break,continue,in,where,type,trait,enum,const,
+            static,self,Self,move,ref,box,true,false,as,crate,super},
+  keywordstyle=\bfseries,
+  morestring=[b]",
+  morestring=[b]',
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  sensitive=true,
+}
+
+% Erlang — not in the standard listings bundle
+\lstdefinelanguage{Erlang}{
+  keywords={module,export,import,record,if,case,of,end,fun,receive,after,
+            when,try,catch,begin,andalso,orelse,not,and,or,xor,div,rem,
+            bnot,band,bor,bxor,bsl,bsr,throw,exit,error},
+  keywordstyle=\bfseries,
+  morestring=[b]",
+  morecomment=[l]{\%},
+  sensitive=true,
+}

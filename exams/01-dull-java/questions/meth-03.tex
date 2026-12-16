@@ -1,0 +1,23 @@
+\question[1] What is printed?
+\begin{lstlisting}
+class Animal {}
+class Dog extends Animal {}
+
+static void greet(Animal a) {
+    System.out.println("Animal");
+}
+static void greet(Dog d) {
+    System.out.println("Dog");
+}
+
+public static void main(String[] args) {
+    Animal pet = new Dog();
+    greet(pet);
+}
+\end{lstlisting}
+\begin{choices}
+  \CorrectChoice \texttt{Animal}
+  \choice \texttt{Dog}
+  \choice Compile error: ambiguous call
+  \choice Runtime error: ClassCastException
+\end{choices}

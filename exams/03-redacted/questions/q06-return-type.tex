@@ -1,0 +1,14 @@
+% Return type AND return expression both redacted. Correct answer (A = int)
+% is also redacted. Student sees two wrong options: void and String.
+\question[1] What is the return type of this method?
+\begin{lstlisting}
+(*\redact{int}*) add(int a, int b) {
+    return (*\redact{a + b}*);
+}
+\end{lstlisting}
+\begin{choices}
+  \CorrectChoice \redact{\texttt{int}}
+  \choice \texttt{void}
+  \choice \texttt{String}
+  \choice \redact{\texttt{double}}
+\end{choices}

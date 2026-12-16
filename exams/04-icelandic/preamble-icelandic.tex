@@ -1,0 +1,59 @@
+% preamble-icelandic.tex — variant 04: Icelandic-language exam.
+% Shared style lives in ../../kthexam.sty.
+
+\input{../../kthexam.sty}
+
+\usepackage[icelandic]{babel}
+
+% Java listings — compact: left-rule frame, small font
+\lstdefinestyle{java}{
+  language=Java,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{gray},
+  stringstyle=\color{teal},
+  showstringspaces=false,
+  breaklines=true,
+  frame=leftline,
+  framerule=0.6pt,
+  rulecolor=\color{gray!50},
+  xleftmargin=0.8em,
+  xrightmargin=0em,
+  aboveskip=7pt,
+  belowskip=6pt,
+}
+\lstset{style=java}
+
+% Override the default English cover with Icelandic labels.
+% Args: {course code}{course name}{date}{duration}{allowed aids}
+\renewcommand{\kthcover}[5]{%
+  \begin{coverpages}
+    \begin{center}
+      \includegraphics[width=3.5cm]{KTH_logo_RGB_svart.png}\\[12pt]
+      {\LARGE\bfseries #1\enspace\textbar\enspace #2}\\[4pt]
+      {\large Skriflegt próf}
+    \end{center}
+    \vspace{16pt}
+    \noindent
+    \begin{tabular}{@{}ll@{\qquad}ll@{}}
+      \textbf{Dagsetning}  & #3                   &
+      \textbf{Tími}        & #4                   \\[3pt]
+      \textbf{Hjálpargögn} & #5                   &
+      \textbf{Spurningar}  & \numquestions\ (\numpoints\ stig samtals) \\
+    \end{tabular}
+    \vspace{16pt}
+
+    \noindent\textbf{Nafn:}\enspace\underline{\hspace{10cm}}
+
+    \vspace{10pt}
+    \noindent\textbf{Sæti:}\enspace\underline{\hspace{10.7cm}}
+
+    \vspace{16pt}
+    \noindent\textbf{Leiðbeiningar}
+    \begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=4pt, parsep=0pt]
+      \item Veldu nákvæmlega \textbf{eitt} svar við hverri spurningu. Merktu við viðeigandi gátreit á spurningablaðinu.
+      \item Engin hlutastig~-- hver spurning gefur 1 stig.
+      \item Ósvöruð spurning gefur 0 stig; engin refsing fyrir að giska.
+    \end{itemize}
+  \end{coverpages}%
+}

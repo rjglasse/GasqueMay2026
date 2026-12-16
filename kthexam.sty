@@ -1,0 +1,144 @@
+% kthexam.sty — shared style for all KTH exam variants.
+% Loaded by each variant's preamble via \input{../../kthexam.sty}.
+% Provides: common packages, answer-key toggle, choice/grid layout, default
+% English cover page. Variants add their own babel, listings style, and any
+% special macros (e.g. \redact), and may \renewcommand{\kthcover} to localise.
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=1.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{../../}}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{libertine}
+\usepackage{multicol}
+
+\setlength{\columnsep}{1.2em}
+\setlength{\columnseprule}{0.4pt}
+
+% Answer-key toggle: pass \def\showanswers{1} on the command line
+\newif\ifkthkey
+\ifdefined\showanswers
+  \printanswers
+  \kthkeytrue
+\fi
+
+\setlength{\bigskipamount}{10pt plus 2pt minus 2pt}
+
+% Empty checkbox square used in choices and grid
+\newcommand{\kthbox}{%
+  \raisebox{0.05ex}{\fbox{\rule{0pt}{0.6em}\hspace{0.65em}}}%
+}
+
+% \choices rewritten as a 3-column tabularx: (letter) | text | □
+\newcommand{\kthcr}{& \kthbox \\[3pt]}
+\makeatletter
+\renewenvironment{choices}{%
+  \setcounter{choice}{0}%
+  \def\choice{%
+    \stepcounter{choice}%
+    \ifnum\value{choice}>1 \kthcr \fi
+    (\Alph{choice}) & %
+  }%
+  \def\CorrectChoice{%
+    \stepcounter{choice}%
+    \ifnum\value{choice}>1 \kthcr \fi
+    \ifkthkey\bfseries\fi(\Alph{choice}) & \ifkthkey\bfseries\fi
+  }%
+  \par\vspace{4pt}%
+  \tabularx{\linewidth}{@{}l@{\enspace}Xr@{}}%
+}{%
+  & \kthbox \\%
+  \endtabularx%
+  \par\vspace{2pt}%
+}
+\makeatother
+
+% Question spacing; \question rule-patch lives here (only defined inside env)
+\makeatletter
+\renewcommand{\questionshook}{%
+  \setlength{\topsep}{6pt}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \let\kth@origquestion\question
+  \renewcommand{\question}{%
+    \ifnum\value{question}>0\relax
+      \filbreak  % keep each question as one unbreakable chunk in multicols
+      \vspace{6pt}%
+      \par{\color{gray!40}\hrule height 0.3pt depth 0pt}%
+      \vspace{4pt}%
+    \fi
+    \kth@origquestion
+  }%
+}
+\makeatother
+
+% 2×2 grid for short choices: \choicegrid{A}{B}{C}{D}{correct-letter}
+\newcommand{\kthgcell}[2]{%
+  \def\kthcur{#1}%
+  \ifkthkey
+    \ifx\kthcur\kthcorrect
+      \textbf{(#1)\enspace#2}\hfill\kthbox
+    \else
+      (#1)\enspace#2\hfill\kthbox
+    \fi
+  \else
+    (#1)\enspace#2\hfill\kthbox
+  \fi
+}
+\newcommand{\choicegrid}[5]{%
+  \def\kthcorrect{#5}%
+  \par\vspace{2pt}%
+  \begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+    \kthgcell{A}{#1} & \kthgcell{B}{#2} \\[3pt]
+    \kthgcell{C}{#3} & \kthgcell{D}{#4} \\
+  \end{tabular}%
+  \par
+}
+
+% All questions are 1 pt — suppress per-question point display entirely
+\pointformat{}
+\nopointsinmargin
+
+% Default English cover page.
+% Args: {course code}{course name}{date}{duration}{allowed aids}
+% Variants can \renewcommand{\kthcover} to localise (see 04-redacted).
+\newcommand{\kthcover}[5]{%
+  \begin{coverpages}
+    \begin{center}
+      \includegraphics[width=3.5cm]{KTH_logo_RGB_svart.png}\\[12pt]
+      {\LARGE\bfseries #1\enspace\textbar\enspace #2}\\[4pt]
+      {\large Written Examination}
+    \end{center}
+    \vspace{16pt}
+    \noindent
+    \begin{tabular}{@{}ll@{\qquad}ll@{}}
+      \textbf{Date}      & #3                   &
+      \textbf{Duration}  & #4                   \\[3pt]
+      \textbf{Aids}      & #5                   &
+      \textbf{Questions} & \numquestions\ (\numpoints\ pt total) \\
+    \end{tabular}
+    \vspace{16pt}
+
+    \noindent\textbf{Name:}\enspace\underline{\hspace{10cm}}
+
+    \vspace{10pt}
+    \noindent\textbf{Team:}\enspace\underline{\hspace{10.6cm}}
+
+    \vspace{16pt}
+    \noindent\textbf{Instructions}
+    \begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=4pt, parsep=0pt]
+      \item Select \textbf{exactly one} answer per question. Mark the checkbox on the question sheet.
+      \item No partial credit --- each question is worth 1 point.
+      \item Unanswered questions score 0; there is no penalty for guessing.
+    \end{itemize}
+  \end{coverpages}%
+}

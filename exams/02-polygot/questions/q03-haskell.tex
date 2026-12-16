@@ -1,0 +1,9 @@
+\question[1] What does this Haskell program print?
+\begin{lstlisting}[language=Haskell]
+double :: Int -> Int
+double x = x + x
+
+main :: IO ()
+main = print (double 5)
+\end{lstlisting}
+\choicegrid{\texttt{double 5}}{\texttt{10}}{\texttt{55}}{\texttt{Type error}}{B}

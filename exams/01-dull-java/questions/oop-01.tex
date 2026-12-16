@@ -1,0 +1,13 @@
+\question[1] Which statement about this class is true?
+\begin{lstlisting}
+class Dog {
+    String name;
+    Dog(String n) { this.name = n; }
+}
+\end{lstlisting}
+\begin{choices}
+  \choice \lstinline|new Dog()| compiles and \texttt{name} defaults to \texttt{""}.
+  \choice \lstinline|new Dog()| compiles and \texttt{name} defaults to \texttt{null}.
+  \CorrectChoice \lstinline|new Dog()| fails to compile — no default constructor exists.
+  \choice \lstinline|new Dog()| compiles but throws \texttt{NullPointerException}.
+\end{choices}

@@ -1,95 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-label="A smug robot holds up an exam it has graded F while a teacher tears their hair out">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="Pencil sketch: a smug robot holds up an exam it has graded F while a teacher clutches their hair">
   <defs>
-    <radialGradient id="spot" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
-    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6238"/><stop offset="1" stop-color="#6f4325"/></linearGradient>
-  </defs>
-  <!-- wall and blackboard -->
-  <rect width="1280" height="600" fill="#e9dcc3"/>
-  <rect x="36" y="26" width="1208" height="440" rx="8" fill="#8a5a34"/>
-  <rect x="52" y="42" width="1176" height="408" fill="#23483f"/>
-  <rect x="52" y="42" width="1176" height="408" fill="url(#spot)"/>
-  <g fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="26" stroke-linecap="round"><path d="M110 390q140-50 260-10M800 400q160-60 380-20M760 130q60-30 110 0"/></g>
-  <!-- chalk -->
-  <g font-family="Menlo, Consolas, monospace" font-size="19" fill="#eef5ee" fill-opacity=".85">
-    <text x="78" y="86">(defun greet ()</text><text x="101" y="114">(format t</text><text x="112" y="142">"Hello"))</text>
-    <text x="896" y="86">$ javac HelloWorld.java</text><text x="896" y="114" fill="#ffb3a6">7 errors</text>
-  </g>
-  <!-- speech bubble -->
-  <path d="M384 62H806a20 20 0 0 1 20 20V122a20 20 0 0 1-20 20H436L384 184L396 142H384a20 20 0 0 1-20-20V82a20 20 0 0 1 20-20Z" fill="#fff" stroke="#1d2433" stroke-width="5" stroke-linejoin="round"/>
-  <text x="595" y="111" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="24" fill="#1d2433">Java may not be the right fit for you.</text>
+    <!-- two different wobbles: drawing everything twice gives the doubled pencil line -->
+    <filter id="w1" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="560" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="w2" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="560" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="23"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wt" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="560" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wash" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="560" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="9"/><feDisplacementMap in="SourceGraphic" scale="46" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.500"/></filter>
+    <filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="560" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .9 -.38"/></filter>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V9" stroke="#5a5049" stroke-width="1.600" stroke-opacity=".45"/></pattern>
 
-  <!-- robot -->
-  <g stroke="#1d2433" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M222 400Q140 420 136 330" fill="none" stroke-width="34"/><path d="M222 400Q140 420 136 330" fill="none" stroke="#8fa3b8" stroke-width="22"/>
-    <g transform="rotate(-24 134 290)"><rect x="126" y="214" width="17" height="88" rx="4" fill="#d8322a"/><path d="M126 214l8.500-20 8.500 20Z" fill="#ffe1c4"/></g>
-    <circle cx="134" cy="306" r="23" fill="#c8d5e2"/>
-    <path d="M214 520V392q0-34 34-34H352q34 0 34 34V520Z" fill="#b4c4d4"/>
-    <rect x="248" y="396" width="104" height="66" rx="9" fill="#1d2433"/>
-    <rect x="276" y="334" width="48" height="26" fill="#8fa3b8"/>
-    <path d="M300 190V156" fill="none"/><circle cx="300" cy="146" r="13" fill="#f2a33a"/>
-    <rect x="176" y="236" width="24" height="54" rx="8" fill="#8fa3b8"/><rect x="400" y="236" width="24" height="54" rx="8" fill="#8fa3b8"/>
-    <rect x="196" y="190" width="208" height="148" rx="32" fill="#d3deea"/>
-    <rect x="216" y="212" width="168" height="104" rx="22" fill="#1d2433" stroke="none"/>
-  </g>
-  <text x="300" y="438" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" fill="#7cf2c4">(( ))</text>
-  <g fill="none" stroke="#7cf2c4" stroke-width="8" stroke-linecap="round">
-    <path d="M240 254H280M322 254H362"/><path d="M320 229Q344 218 364 230" stroke-width="6"/><path d="M240 240H280" stroke-width="6"/>
-    <path d="M266 290Q312 304 342 279"/>
-  </g>
-  <path d="M245 258a16 14 0 0 0 32 0ZM327 258a16 14 0 0 0 32 0Z" fill="#7cf2c4"/>
-  <circle cx="268" cy="262" r="5" fill="#1d2433"/><circle cx="350" cy="262" r="5" fill="#1d2433"/>
+    <g id="art" stroke="#5a5049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- robot -->
+      <path d="M256 412Q150 420 138 318L164 312Q172 372 256 376Z" fill="#bccbd3"/>
+      <g transform="rotate(-22 146 290)"><path d="M139 216h15v76h-15Z" fill="#dc9186"/><path d="M139 216l7.500-20 7.500 20Z" fill="#f6e4cf"/></g>
+      <circle cx="150" cy="300" r="21" fill="#dbe4e7"/><path d="M134 294q12-6 20 0M136 305q10-5 18 0"/>
+      <path d="M222 530Q210 420 226 384Q240 358 300 358T374 384Q390 420 378 530Z" fill="#cfdbe0"/>
+      <path d="M340 364Q374 366 376 396Q386 440 378 530H346Q362 440 340 364Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M256 398q44-8 88 0q6 30 0 60q-44 8-88 0q-6-30 0-60Z" fill="#f4efe2"/>
+      <path d="M280 336h40v24h-40Z" fill="#bccbd3"/>
+      <path d="M300 194Q296 176 302 158"/><circle cx="302" cy="146" r="12" fill="#f0c98b"/>
+      <path d="M200 244q-22-2-22 22t22 24M400 244q22-2 22 22t-22 24" fill="#bccbd3"/>
+      <path d="M238 194Q300 186 364 194Q402 200 402 240V292Q400 334 362 338Q300 344 238 338Q200 334 198 292V240Q198 200 238 194Z" fill="#dfe8ea"/>
+      <path d="M368 198Q402 204 402 240V292Q400 334 362 338L340 339Q384 320 384 280Q386 226 368 198Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M242 214Q300 206 358 214Q380 218 380 246V284Q380 312 356 316Q300 322 244 316Q220 312 220 284V246Q220 218 242 214Z" fill="#fbf8ef"/>
+      <path d="M240 256H284M318 256H362" stroke-width="4"/>
+      <path d="M246 257q2 18 17 18t16-18M324 257q2 18 17 18t16-18"/>
+      <circle cx="270" cy="264" r="5" fill="#5a5049"/><circle cx="348" cy="264" r="5" fill="#5a5049"/>
+      <path d="M242 240q18-4 38 2M320 232q20-16 42-2" stroke-width="4"/>
+      <path d="M262 292Q310 308 344 282M344 282q6-2 8 4" stroke-width="4"/>
+      <path d="M230 292l10-8M234 300l10-8M358 300l10-8M362 306l8-7" stroke="#dc9186"/>
 
-  <!-- exam -->
-  <g transform="rotate(4 625 340)">
-    <rect x="507" y="180" width="250" height="334" fill="#000" opacity=".25"/>
-    <rect x="498" y="170" width="250" height="334" fill="#fffdf6" stroke="#1d2433" stroke-width="5"/>
-    <g font-family="Helvetica, Arial, sans-serif" fill="#1d2433">
-      <text x="518" y="204" font-size="20" font-weight="700">DD1339</text><text x="518" y="225" font-size="14">Written Examination</text>
-      <path d="M518 238H728" stroke="#1d2433" stroke-width="3"/>
-      <text x="518" y="266" font-size="15" font-weight="700">1.</text><text x="518" y="338" font-size="15" font-weight="700">2.</text><text x="518" y="410" font-size="15" font-weight="700">3.</text>
-      <path d="M540 254h120v14h-120zM668 254h44v14h-44zM540 326h60v14h-60z"/>
-      <text x="608" y="339" font-size="14">prints what?</text>
-      <text x="540" y="410" font-size="14">?od siht seod tahW</text>
+      <!-- exam -->
+      <g transform="rotate(4 625 330)">
+        <path d="M504 168L750 164L754 520H500Z" fill="#fffdf6"/>
+        <path d="M750 176l10 2 4 342h-12Z" fill="url(#hatch)" stroke="none"/>
+        <path d="M520 234Q620 230 730 234"/>
+        <path d="M542 252h116v13h-116zM668 252h44v13h-44zM542 324h58v13h-58z" fill="#6f655e"/>
+        <path d="M544 280h14v14h-14zM594 280h14v14h-14zM644 280h14v14h-14zM694 280h14v14h-14zM544 352h14v14h-14zM594 352h14v14h-14zM644 352h14v14h-14zM694 352h14v14h-14zM544 424h14v14h-14zM594 424h14v14h-14zM644 424h14v14h-14zM694 424h14v14h-14z" stroke-width="2"/>
+        <g stroke="#cf6f64" stroke-width="4"><path d="M590 276l22 22M613 275l-24 23M640 348l22 22M663 347l-24 23M540 420l22 22M563 419l-24 23"/><path d="M700 178q-34 2-32 28t36 26 32-28-40-25"/></g>
+      </g>
+      <path d="M372 388Q430 430 470 362L492 374Q446 458 372 422Z" fill="#bccbd3"/>
+      <circle cx="484" cy="360" r="21" fill="#dbe4e7"/><path d="M488 350q14-4 22 0q4 6-2 8q-10 2-18 0M490 364q12-3 20 0q4 6-2 8q-10 2-18 0" fill="#dbe4e7"/>
+
+      <!-- teacher -->
+      <path d="M874 530Q862 440 882 402Q900 378 944 370H1016Q1062 378 1080 402Q1098 440 1088 530Z" fill="#c9b7d0"/>
+      <path d="M1040 376Q1074 386 1082 406Q1098 440 1088 530H1050Q1066 440 1040 376Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M948 368L980 424L1014 368Z" fill="#fffdf6"/>
+      <path d="M972 388l16-2 2 12 10 50-16 26-18-24 8-50Z" fill="#ecd08f"/><path d="M970 420l20 8M968 436l26 10"/>
+      <path d="M948 368L926 398L974 476M1014 368L1036 398L992 476"/>
+      <path d="M962 336h38v32q-18 14-38 0Z" fill="#f0c9b4"/>
+      <path d="M902 272Q884 240 900 214Q886 196 898 176Q912 188 922 178Q920 150 942 142Q948 160 962 158Q974 132 996 136Q992 152 1008 160Q1032 144 1046 162Q1034 176 1048 184Q1072 182 1074 204Q1058 212 1066 228Q1076 250 1058 274Z" fill="#b39680"/>
+      <path d="M910 258Q912 198 980 198T1052 258Q1056 300 1034 326Q1010 352 980 352T928 326Q906 300 910 258Z" fill="#f6d5c2"/>
+      <path d="M908 258Q902 200 952 190Q1010 178 1042 202Q1064 224 1054 258Q1044 232 1026 226Q1016 236 1002 224Q986 236 972 224Q954 238 940 228Q918 236 908 258Z" fill="#b39680"/>
+      <path d="M926 216q10-18 28-20M950 218q8-18 26-22M990 216q4-14 18-18M1018 218q4-8 12-10M916 196q8-8 16-8M960 176q8-10 18-12M1030 176q8-4 14-2" stroke-width="2"/>
+      <path d="M926 272a23 23 0 1 0 46 0a23 23 0 1 0-46 0M990 268a23 23 0 1 0 46 0a23 23 0 1 0-46 0" fill="#fffdf6"/><path d="M972 270q9-7 18-2"/>
+      <circle cx="952" cy="275" r="4.500" fill="#5a5049"/><circle cx="1010" cy="271" r="4.500" fill="#5a5049"/>
+      <path d="M926 246Q940 234 960 236M1002 232Q1022 230 1036 242" stroke-width="4"/>
+      <path d="M978 288q-8 12 4 13"/>
+      <path d="M950 326q8-14 15-5t15-3 15 2 16 4" stroke-width="4"/>
+      <path d="M922 308l8-8M928 314l9-9M1024 306l8-8M1028 312l8-8" stroke="#dc9186"/>
+      <path d="M1062 290q-12 18 0 22q12-4 0-22Z" fill="#c4dde6"/>
+      <path d="M888 442Q836 400 820 336Q846 270 884 214L908 232Q872 286 858 338Q872 372 908 402Z" fill="#c9b7d0"/>
+      <path d="M1074 442Q1126 400 1142 336Q1116 270 1078 214L1054 232Q1090 286 1104 338Q1090 372 1054 402Z" fill="#c9b7d0"/>
+      <path d="M842 330l16 8M846 350l14-4M1120 330l-16 8M1116 350l-14-4M900 404l12-10M1062 404l-12-10" stroke-width="2"/>
+      <path d="M882 218Q872 192 892 182Q904 170 920 182Q932 196 922 214Q908 236 882 218ZM1080 218Q1090 192 1070 182Q1058 170 1042 182Q1030 196 1040 214Q1054 236 1080 218Z" fill="#f6d5c2"/>
+      <path d="M902 180l10 18M914 182l8 14M1060 180l-10 18M1048 182l-8 14"/>
+      <path d="M834 178l-22-14M822 212l-26-4M1128 178l22-14M1140 212l26-4M856 150l-12-20M1106 150l12-20" stroke="#d9a54f"/>
+
+      <!-- desk, mug, paper balls -->
+      <path d="M-20 492Q640 484 1300 492V590H-20Z" fill="#e3c7a4"/>
+      <path d="M60 520q160-8 300 0M470 536q140-8 330 2M880 518q150-6 330 4" stroke-width="2" stroke-opacity=".5"/>
+      <path d="M78 448q-26 0-24 18t28 14"/><path d="M76 438q28-6 54 0l-4 56q-22 6-46 0Z" fill="#dfa79c"/><path d="M76 438q28 10 54 0"/><path d="M92 424q-8-10 0-18t0-18M112 424q-8-10 0-18t0-18" stroke-width="2" stroke-opacity=".6"/>
+      <path d="M790 500q-14-22 4-32q14-14 30-2q18 4 14 22q-4 18-48 12ZM800 476l14 8 8-12M806 492l10-8 14 6" fill="#fffdf6"/>
+      <path d="M1170 502q-12-24 8-34q20-12 34 4q16 12 4 30q-22 8-46 0ZM1182 476l12 8 10-8M1188 494l8-10" fill="#fffdf6"/>
     </g>
-    <g fill="none" stroke="#1d2433" stroke-width="2.500"><path d="M542 282h14v14h-14zM592 282h14v14h-14zM642 282h14v14h-14zM692 282h14v14h-14zM542 354h14v14h-14zM592 354h14v14h-14zM642 354h14v14h-14zM692 354h14v14h-14zM542 426h14v14h-14zM592 426h14v14h-14zM642 426h14v14h-14zM692 426h14v14h-14z"/></g>
-    <g fill="none" stroke="#d8322a" stroke-width="5" stroke-linecap="round"><path d="M588 278l22 22M610 278l-22 22M638 350l22 22M660 350l-22 22M538 422l22 22M560 422l-22 22"/><ellipse cx="702" cy="207" rx="33" ry="29" stroke-width="5"/></g>
-    <text x="702" y="222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="42" fill="#d8322a">F</text>
-    <text x="622" y="478" text-anchor="middle" font-family="'Bradley Hand', 'Comic Sans MS', cursive" font-weight="700" font-size="25" fill="#d8322a" transform="rotate(-4 622 478)">Have you tried Lisp?</text>
-  </g>
-  <!-- robot arm over the exam -->
-  <path d="M378 402Q440 434 478 372" fill="none" stroke="#1d2433" stroke-width="34" stroke-linecap="round"/><path d="M378 402Q440 434 478 372" fill="none" stroke="#8fa3b8" stroke-width="22" stroke-linecap="round"/>
-  <circle cx="484" cy="362" r="23" fill="#c8d5e2" stroke="#1d2433" stroke-width="6"/><path d="M490 353h18M491 367h18" stroke="#1d2433" stroke-width="13" stroke-linecap="round"/><path d="M490 353h18M491 367h18" stroke="#c8d5e2" stroke-width="5" stroke-linecap="round"/>
+  </defs>
 
-  <!-- teacher -->
-  <g stroke="#1d2433" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M862 520V428q0-46 50-54L980 362l68 12q50 8 50 54V520Z" fill="#7a5a86"/>
-    <path d="M944 366l36 62 36-62Z" fill="#fff"/>
-    <path d="M972 388h18l10 60-22 30-16-32Z" fill="#e0a526" transform="rotate(9 980 388)"/>
-    <path d="M944 366l-20 34 46 70M1016 366l20 34-46 70" fill="none"/>
-    <rect x="958" y="330" width="44" height="46" fill="#e58d74"/>
-    <!-- hair behind -->
-    <path d="M902 262l-34-18 30-14-26-34 40 6-8-42 38 24 12-42 28 34 26-38 12 42 40-22-8 42 40-4-26 32 32 16-36 18Z" fill="#6b4630"/>
-    <ellipse cx="980" cy="274" rx="76" ry="84" fill="#f09a80"/>
-    <path d="M906 248q14-64 74-64t74 64q-22-20-36-18-16-12-38-6-22-8-36 6-18-2-38 18Z" fill="#6b4630"/>
-  </g>
-  <g fill="none" stroke="#1d2433" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="rotate(-7 980 268)"><circle cx="950" cy="268" r="24" fill="#fff"/><circle cx="1012" cy="268" r="24" fill="#fff"/><path d="M974 266h14"/></g>
-    <path d="M928 232l36 14M1034 224l-34 18" stroke-width="8"/>
-  </g>
-  <circle cx="953" cy="272" r="6" fill="#1d2433"/><circle cx="1008" cy="266" r="6" fill="#1d2433"/>
-  <path d="M948 328q4-26 32-26t32 26q-8 16-32 16t-32-16Z" fill="#5b1520" stroke="#1d2433" stroke-width="5"/><path d="M956 313q24-12 48 0l-3 7h-42Z" fill="#fff"/>
-  <!-- arms tearing at hair -->
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M884 420L822 330 890 226M1076 420L1138 330 1070 226" stroke="#1d2433" stroke-width="50"/><path d="M884 420L822 330 890 226M1076 420L1138 330 1070 226" stroke="#7a5a86" stroke-width="38"/>
-  </g>
-  <g fill="#f09a80" stroke="#1d2433" stroke-width="6" stroke-linecap="round"><circle cx="896" cy="212" r="25"/><circle cx="1064" cy="212" r="25"/><path d="M888 200l16-8M890 213l18-6M1072 200l-16-8M1070 213l-18-6" fill="none" stroke-width="4"/></g>
-  <!-- rage marks -->
-  <g fill="none" stroke="#ffd34d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M846 176l-24-16M1114 176l24-16M1150 228l30-8M810 228l-24-8"/></g>
+  <rect width="1280" height="560" fill="#faf5ea"/><rect y="520" width="1280" height="40" fill="#e3c7a4"/>
+  <!-- blackboard as a loose wash -->
+  <g filter="url(#wash)"><path d="M66 56H1214V470H66Z" fill="#a9c4b4"/><path d="M90 300Q500 240 1190 330V460H90Z" fill="#97b6a5" opacity=".5"/><path d="M110 80H700V180H110Z" fill="#c2d6c8" opacity=".5"/></g>
+  <g fill="none" stroke="#8d7663" stroke-width="3" stroke-linecap="round"><path filter="url(#w1)" d="M48 44H1234M1228 36V480M1236 474H46M54 482V38"/><path filter="url(#w2)" d="M44 48H1230M1232 40V476M1230 478H50M50 478V42" opacity=".6"/></g>
 
-  <!-- desk -->
-  <rect y="496" width="1280" height="104" fill="url(#desk)"/><rect y="490" width="1280" height="18" fill="#b87a49"/><path d="M0 490H1280M0 508H1280" stroke="#1d2433" stroke-width="5"/>
-  <g fill="#fffdf6" stroke="#1d2433" stroke-width="4" stroke-linejoin="round"><path d="M796 490l-8-20 16-16 24 4 14 18-8 14Z"/><path d="M1140 490l-6-24 22-14 24 12 4 26Z"/><path d="M1196 490l-4-14 16-12 18 10 0 16Z"/><path d="M800 472l18 4 8-12M1150 470l14 6 10-10" fill="none" stroke-width="3"/></g>
-  <g stroke="#1d2433" stroke-width="5"><path d="M112 452q-28 0-28 16t28 12" fill="none"/><path d="M108 440h54v50h-54Z" fill="#d8322a"/></g>
-  <rect x="470" y="524" width="340" height="54" rx="6" fill="#e9c46a" stroke="#1d2433" stroke-width="5"/>
-  <text x="640" y="561" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="30" fill="#1d2433">GasqueMay2026</text>
+  <use xlink:href="#art" filter="url(#w1)"/>
+  <use xlink:href="#art" filter="url(#w2)" opacity=".42"/>
+
+  <!-- speech bubble and lettering -->
+  <g filter="url(#w1)" stroke="#5a5049" stroke-width="3" stroke-linejoin="round"><path d="M396 66Q590 54 800 66Q832 70 830 102Q830 134 800 138Q620 146 446 140Q424 168 390 184Q404 160 400 139Q366 134 366 102Q366 70 396 66Z" fill="#fffdf6"/></g>
+  <g filter="url(#wt)" font-family="'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" font-weight="700" fill="#4f4640">
+    <text x="600" y="110" text-anchor="middle" font-size="25">Java may not be the right fit for you.</text>
+    <g fill="#fffdf6" font-size="23"><text x="84" y="98">(defun greet ()</text><text x="108" y="128">(format t</text><text x="124" y="158">"Hello"))</text><text x="884" y="94">javac HelloWorld.java</text></g>
+    <text x="884" y="124" font-size="23" fill="#b4534a">7 errors!</text>
+    <text x="300" y="437" text-anchor="middle" font-size="29">((  ))</text>
+    <g transform="rotate(4 625 330)"><text x="522" y="200" font-size="23">DD1339</text><text x="522" y="222" font-size="14">Written Examination</text>
+      <text x="520" y="266" font-size="17">1.</text><text x="520" y="338" font-size="17">2.</text><text x="520" y="410" font-size="17">3.</text>
+      <text x="608" y="337" font-size="17">prints what?</text><text x="544" y="410" font-size="17">?od siht seod tahW</text>
+      <text x="703" y="220" text-anchor="middle" font-size="42" fill="#c75f54">F</text>
+      <text x="626" y="472" text-anchor="middle" font-size="25" fill="#c75f54" transform="rotate(-4 626 472)">Have you tried Lisp?</text></g>
+  </g>
+  <rect width="1280" height="560" filter="url(#grain)" opacity=".35"/>
 </svg>

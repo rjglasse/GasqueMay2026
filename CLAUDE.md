@@ -20,7 +20,7 @@ gasque/
 ├── KTH_logo_RGB_svart.png      # official KTH logo (black, RGB) — shared by all variants
 ├── kthexam.sty                 # shared style: packages, choices/grid, \kthcover, key toggle
 ├── Makefile                    # root: builds master-key (grading reference)
-├── images/                     # README hero: edit hero.svg, then `rsvg-convert -w 2560 images/hero.svg -o images/hero.png`
+├── images/                     # README hero: edit hero.svg, then `rsvg-convert -w 1920 images/hero.svg -o images/hero.png && magick images/hero.png -colors 256 PNG8:images/hero.png`
 ├── performance/                # the stage performance: script, staging notes, May 2026 output
 ├── master-key/                 # grading reference (one filled-in table per variant)
 │   ├── master-key.tex

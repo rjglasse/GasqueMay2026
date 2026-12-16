@@ -1,6 +1,6 @@
 # GasqueMay2026
 
-![Cartoon: a smug robot holds up an exam it has graded F and says "Java may not be the right fit for you", while a teacher tears at their hair](images/hero.png)
+![Pencil sketch: a smug robot holds up an exam it has graded F and says "Java may not be the right fit for you", while a teacher clutches their hair](images/hero.png)
 
 Entertainment for a gasque in May 2026, in two parts:
 

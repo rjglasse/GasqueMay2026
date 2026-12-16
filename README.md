@@ -1,5 +1,7 @@
 # GasqueMay2026
 
+![Cartoon: a smug robot holds up an exam it has graded F and says "Java may not be the right fit for you", while a teacher tears at their hair](images/hero.png)
+
 Entertainment for a gasque in May 2026, in two parts:
 
 1. **The performance**: a gyckel in which a professor asks Claude for HelloWorld

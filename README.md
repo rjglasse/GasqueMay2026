@@ -9,6 +9,14 @@ Entertainment for a gasque in May 2026, in two parts:
 2. **The exams**: five very official-looking multiple-choice exams for DD1339
    Introduktion till Datalogi at KTH. One is normal. The other four are not.
 
+## What is a gasque?
+
+A gasque (say "gask") is a Swedish student banquet: a long sit-down dinner with
+dressing up, speeches and a lot of singing, usually from a songbook and usually
+with a glass in hand. Between courses, people get up and perform a *gyckel*, a
+short comic sketch, often at the expense of their teachers. Here, a teacher
+brought the material.
+
 ## The performance
 
 A professor demos "the future of programming education" by asking Claude to write

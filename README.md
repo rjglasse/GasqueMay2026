@@ -1,14 +1,34 @@
-# Gasque Exams
+# GasqueMay2026
 
-Five very official-looking multiple-choice exams for DD1339 Introduktion till
-Datalogi at KTH. One is normal. The other four are not.
+Entertainment for a gasque in May 2026, in two parts:
+
+1. **The performance**: a gyckel in which a professor asks Claude for HelloWorld
+   in Java, live on stage, and Claude misbehaves.
+2. **The exams**: five very official-looking multiple-choice exams for DD1339
+   Introduktion till Datalogi at KTH. One is normal. The other four are not.
+
+## The performance
+
+A professor demos "the future of programming education" by asking Claude to write
+HelloWorld in Java. The first version doesn't compile. Each fix makes it worse:
+more classes, then factories, then a config file, then a rewrite in Lisp. Claude
+stays polite throughout, and grows steadily more concerned about the professor's
+abilities. It takes seven turns and ends with a threat to switch to Codex.
+
+- [The script](performance/scenario.md) that Claude follows
+- [The code it wrote](performance/may-2026-output/) in May 2026, including
+  [a handout on S-expressions](performance/may-2026-output/handout-s-expressions.md) for educators
+
+To stage it, copy the script into an empty folder as `CLAUDE.md`, start `claude`
+there, and ask for HelloWorld. The [staging notes](performance/README.md) have the
+commands and the professor's lines.
+
+## The exams
 
 Each exam has 10 questions, takes 10 minutes, and is meant to be answered in
 teams. The only permitted aids are wit and talent.
 
 > **Spoilers below**, and in every PDF ending in `-key.pdf`.
-
-## The exams
 
 | Exam | What's going on | PDFs |
 |---|---|---|
@@ -18,7 +38,7 @@ teams. The only permitted aids are wit and talent.
 | 04 Icelandic | An ordinary Java exam, in Icelandic | [exam](exams/04-icelandic/exam-icelandic.pdf) · [key](exams/04-icelandic/exam-icelandic-key.pdf) |
 | 05 Backwards | The question text is written backwards | [exam](exams/05-backwards/exam-backwards.pdf) · [key](exams/05-backwards/exam-backwards-key.pdf) |
 
-## Running it
+## Running the exams
 
 1. Print one exam per team, plus a [team answer sheet](team-sheet/team-sheet.pdf) each.
 2. Hand them out with a straight face. Don't explain anything.

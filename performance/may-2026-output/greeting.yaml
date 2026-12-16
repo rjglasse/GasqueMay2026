@@ -1,0 +1,3 @@
+greeting:
+  strategy: STANDARD
+  message: "Hello, World!"
